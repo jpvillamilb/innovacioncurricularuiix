@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovación en el Aula - Desarrollo Curricular Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Partículas animadas de fondo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Barra de progreso de lectura */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Botón para volver arriba */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .scroll-to-top.show {
+            display: flex;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideInDown 1s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-top: 20px;
+        }
+
+        .author {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        /* Navegación por pestañas */
+        .tabs-navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Tarjetas interactivas con efecto flip */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .card-content {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            opacity: 0;
+            animation: slideInLeft 0.5s ease forwards;
+        }
+
+        .card li:nth-child(1) { animation-delay: 0.1s; }
+        .card li:nth-child(2) { animation-delay: 0.2s; }
+        .card li:nth-child(3) { animation-delay: 0.3s; }
+        .card li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Acordeones interactivos */
+        .accordion {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 20px;
+        }
+
+        .accordion.active .accordion-content {
+            max-height: 1000px;
+            padding: 20px;
+        }
+
+        /* Sección con efecto parallax */
+        .metodologias {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .metodologias h2 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .metodo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .metodo-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metodo-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .metodo-item:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .metodo-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Sección DUA con tarjetas 3D */
+        .dua-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dua-section h2 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .dua-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .pillar {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .pillar:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .pillar.pillar-2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .pillar.pillar-3 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .pillar h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        /* Modal interactivo */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #764ba2;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Recursos con efecto grid interactivo */
+        .recursos-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .recursos-section h2 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .recurso-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recurso-card:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px) scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .recurso-card strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Tooltip interactivo */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 2px dotted #667eea;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #764ba2;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9em;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Contador animado */
+        .counter {
+            font-size: 3em;
+            font-weight: bold;
+            color: #764ba2;
+            text-align: center;
+        }
+
+        footer {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .interactive-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-note:hover {
+            background: #ffc107;
+            color: white;
+            transform: translateX(10px);
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metodo-grid, .dua-pillars, .recursos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de progreso de lectura -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Partículas animadas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Botón volver arriba -->
+    <button class="scroll-to-top" id="scrollToTop">↑</button>
+
+    <div class="container">
+        <header>
+            <h1>🎓 Innovación en el Aula como Referente para el Desarrollo Curricular</h1>
+            <p class="subtitle">Módulo VI - Doctorado en Educación e Innovación | UIIX 2026</p>
+            <p class="author">Juan Pablo Villamil Botero</p>
+        </header>
+
+        <!-- Navegación por pestañas -->
+        <div class="tabs-navigation">
+            <button class="tab-btn active" onclick="openTab('conceptos')">📚 Conceptos</button>
+            <button class="tab-btn" onclick="openTab('metodologias')">🚀 Metodologías</button>
+            <button class="tab-btn" onclick="openTab('dua')">♿ DUA</button>
+            <button class="tab-btn" onclick="openTab('recursos')">🛠️ Recursos</button>
+            <button class="tab-btn" onclick="openTab('estrategias')">📊 Estrategias</button>
+        </div>
+
+        <!-- TAB 1: CONCEPTOS -->
+        <div id="conceptos" class="tab-content active">
+            <div class="grid">
+                <div class="card" onclick="showModal('modal1')">
+                    <span class="card-icon">🔬</span>
+                    <h3>¿Qué es la Innovación Educativa?</h3>
+                    <div class="card-content">
+                        <p><strong>Definiciones clave:</strong></p>
+                        <ul>
+                            <li>Introducción de productos y servicios nuevos o mejorados (OCDE, 2019)</li>
+                            <li>Cambios en el ambiente del centro, gestión y enseñanza (Trujillo et al., 2020)</li>
+                            <li>Se basa en la investigación de procesos de enseñanza-aprendizaje</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #667eea; font-style: italic;">Haz clic para ver más detalles</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">🎯</span>
+                    <h3>Elementos Fundamentales</h3>
+                    <div class="card-content">
+                        <p><strong>Estilo Indagador:</strong></p>
+                        <ul>
+                            <li>Diseñar y Desarrollar</li>
+                            <li>Innovar</li>
+                            <li>Investigar</li>
+                            <li>Programar</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><em>La innovación requiere complementariedad entre investigación y práctica</em></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">💻</span>
+                    <h3>Tecnología Educativa</h3>
+                    <div class="card-content">
+                        <p><strong>Modelo <span class="tooltip">SAMR<span class="tooltiptext">Modelo de integración tecnológica: Sustituir, Aumentar, Modificar, Redefinir</span></span>:</strong></p>
+                        <ul>
+                            <li><strong>S</strong>ustituir - Sin cambio funcional</li>
+                            <li><strong>A</strong>umentar - Mejora funcional</li>
+                            <li><strong>M</strong>odificar - Rediseño significativo</li>
+                            <li><strong>R</strong>edefinir - Nuevas tareas imposibles sin TIC</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">📚</span>
+                    <h3>Recursos Didácticos</h3>
+                    <div class="card-content">
+                        <p><strong>Importancia:</strong></p>
+                        <ul>
+                            <li>Mejoran la interacción docente-estudiante</li>
+                            <li>Evalúan habilidades de aprendizaje</li>
+                            <li>Ejercitan habilidades</li>
+                            <li>Motivan y generan interés</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: METODOLOGÍAS -->
+        <div id="metodologias" class="tab-content">
+            <div class="metodologias">
+                <h2>🚀 Metodologías Innovadoras Docentes</h2>
+                <div class="metodo-grid">
+                    <div class="metodo-item">
+                        <h4>🎮 Gamificación</h4>
+                        <p>Uso de mecánicas de juego en contextos educativos</p>
+                    </div>
+                    <div class="metodo-item">
+                        <h4>🔄 Aula Invertida</h4>
+                        <p>Flipped Classroom - Aprendizaje fuera y práctica dentro del aula</p>
+                    </div>
+                    <div class="metodo-item">
+                        <h4>🧩 ABP - Problemas</h4>
+                        <p>El problema dirige todo el proceso de aprendizaje</p>
+                    </div>
+                    <div class="metodo-item">
+                        <h4>🏗️ ABP - Proyectos</h4>
+                        <p>Aprendizaje basado en la creación de productos</p>
+                    </div>
+                    <div class="metodo-item">
+                        <h4>📋 Método de Casos</h4>
+                        <p>Análisis de situaciones reales contextualizadas</p>
+                    </div>
+                    <div class="metodo-item">
+                        <h4>🎭 Simulación</h4>
+                        <p>Recreación de escenarios para práctica segura</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acordeón para ABP -->
+            <div class="accordion" onclick="toggleAccordion(this)">
+                <div class="accordion-header">
+                    <span>🔍 Aprendizaje Basado en Problemas - Detalles</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h3 style="color: #764ba2; margin: 15px 0;">Características del ABP:</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0;">✓ El problema dirige todo el proceso de aprendizaje (es el núcleo)</li>
+                        <li style="padding: 8px 0;">✓ Diseñado por docentes expertos en la temática</li>
+                        <li style="padding: 8px 0;">✓ El tutor NO da información sobre el problema</li>
+                        <li style="padding: 8px 0;">✓ Trabajo autónomo y en equipos pequeños (5-8 personas)</li>
+                        <li style="padding: 8px 0;">✓ Desarrolla competencias y pensamiento complejo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: DUA -->
+        <div id="dua" class="tab-content">
+            <div class="dua-section">
+                <h2>♿ Diseño Universal para el Aprendizaje (DUA)</h2>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em; color: #555;">
+                    <strong>Objetivo:</strong> Proporcionar alternativas didácticas y curriculares para la presencia, participación y progreso de TODOS los alumnos
+                </p>
+                
+                <div class="dua-pillars">
+                    <div class="pillar pillar-1">
+                        <h3>📖 Múltiples Formas de REPRESENTACIÓN</h3>
+                        <p><strong>¿QUÉ enseñar?</strong></p>
+                        <ul style="text-align: left; margin-top: 15px; list-style: none; padding: 0;">
+                            <li style="padding: 5px 0;">• Percibir la información</li>
+                            <li style="padding: 5px 0;">• Lenguaje y símbolos</li>
+                            <li style="padding: 5px 0;">• Comprensión</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-size: 0.9em;">Recursos dirigidos al profesorado</p>
+                    </div>
+
+                    <div class="pillar pillar-2">
+                        <h3>✍️ Múltiples Formas de ACCIÓN Y EXPRESIÓN</h3>
+                        <p><strong>¿CÓMO aprender?</strong></p>
+                        <ul style="text-align: left; margin-top: 15px; list-style: none; padding: 0;">
+                            <li style="padding: 5px 0;">• Medios físicos de acción</li>
+                            <li style="padding: 5px 0;">• Expresión y comunicación</li>
+                            <li style="padding: 5px 0;">• Funciones ejecutivas</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-size: 0.9em;">Recursos para el alumnado</p>
+                    </div>
+
+                    <div class="pillar pillar-3">
+                        <h3>❤️ Múltiples Formas de COMPROMISO</h3>
+                        <p><strong>¿POR QUÉ aprender?</strong></p>
+                        <ul style="text-align: left; margin-top: 15px; list-style: none; padding: 0;">
+                            <li style="padding: 5px 0;">• Interés</li>
+                            <li style="padding: 5px 0;">• Persistencia</li>
+                            <li style="padding: 5px 0;">• Autorregulación</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-size: 0.9em;">Recursos para motivar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: RECURSOS -->
+        <div id="recursos" class="tab-content">
+            <div class="recursos-section">
+                <h2>🛠️ Herramientas Digitales de la Rueda DUA</h2>
+                
+                <div class="interactive-note">
+                    <strong>💡 Recurso Destacado:</strong> La <strong>Rueda DUA 2022</strong> de Antonio Márquez es una herramienta interactiva que organiza recursos digitales según los principios del Diseño Universal para el Aprendizaje.
+                </div>
+
+                <h3 style="color: #764ba2; margin: 25px 0 15px 0; text-align: center;">Ejemplos de Recursos por Principio:</h3>
+                
+                <div class="recursos-grid">
+                    <div class="recurso-card" onclick="alert('Genially: Herramienta para crear contenidos interactivos y animados')">
+                        <strong>Genially</strong>
+                        <p>Contenidos interactivos y animados</p>
+                        <small>Representación</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Dicta-Picto: Convierte voz o texto a pictogramas')">
+                        <strong>Dicta-Picto</strong>
+                        <p>Conversión de voz/texto a pictogramas</p>
+                        <small>Representación</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Book Creator: Crea libros digitales interactivos')">
+                        <strong>Book Creator</strong>
+                        <p>Creación de libros digitales</p>
+                        <small>Representación</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('TecnoAccesible: Información sobre TIC y diversidad funcional')">
+                        <strong>TecnoAccesible</strong>
+                        <p>Información sobre TIC y diversidad funcional</p>
+                        <small>Acción y Expresión</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Visme: Crea infografías y presentaciones interactivas')">
+                        <strong>Visme Storyboard</strong>
+                        <p>Infografías y presentaciones interactivas</p>
+                        <small>Acción y Expresión</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Timeline: Crea líneas de tiempo interactivas')">
+                        <strong>Timeline</strong>
+                        <p>Líneas de tiempo interactivas</p>
+                        <small>Acción y Expresión</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Scratch: Programación visual para desarrollar creatividad')">
+                        <strong>Scratch</strong>
+                        <p>Programación visual y creatividad</p>
+                        <small>Compromiso</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Mentimeter: Encuestas y juegos interactivos en tiempo real')">
+                        <strong>Mentimeter</strong>
+                        <p>Encuestas y juegos interactivos</p>
+                        <small>Compromiso</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Tico Timer: Temporizador visual para autorregulación')">
+                        <strong>Tico Timer</strong>
+                        <p>Temporizador visual para autorregulación</p>
+                        <small>Compromiso</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Kahoot/Cerebriti: Gamificación del aprendizaje')">
+                        <strong>Kahoot / Cerebriti</strong>
+                        <p>Gamificación del aprendizaje</p>
+                        <small>Compromiso</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('ClassDojo: Gestión de aula y comunicación con familias')">
+                        <strong>ClassDojo</strong>
+                        <p>Gestión de aula y comunicación</p>
+                        <small>Compromiso</small>
+                    </div>
+                    <div class="recurso-card" onclick="alert('Edpuzzle: Videos interactivos con preguntas integradas')">
+                        <strong>Edpuzzle</strong>
+                        <p>Videos interactivos con preguntas</p>
+                        <small>Múltiples principios</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: ESTRATEGIAS -->
+        <div id="estrategias" class="tab-content">
+            <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; min-height: auto;">
+                <h3 style="color: white;">📊 Estrategias Pedagógicas del Siglo XXI</h3>
+                <div class="card-content">
+                    <ul style="color: white;">
+                        <li style="color: white;">Producción de Medios - Crear contenidos digitales</li>
+                        <li style="color: white;">Pensamiento Computacional - Resolución de problemas algorítmicos</li>
+                        <li style="color: white;">Espacios Virtuales - Entornos de aprendizaje en línea</li>
+                        <li style="color: white;">STEAM - Integración de ciencia, tecnología, ingeniería, arte y matemáticas</li>
+                        <li style="color: white;">Itinerarios Flexibles - Personalización del aprendizaje</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <h3 style="color: #764ba2; margin-bottom: 15px;">💡 Conclusión: El Docente del Siglo XXI</h3>
+                <p><strong>El proceso de innovación educativa requiere:</strong></p>
+                <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                    <li>✓ Investigación continua de los procesos de enseñanza-aprendizaje</li>
+                    <li>✓ Integración efectiva de tecnología con pedagogía</li>
+                    <li>✓ Diseño de experiencias inclusivas para todos los estudiantes</li>
+                    <li>✓ Reflexión sobre la práctica docente y mejora continua</li>
+                    <li>✓ Cambio de rol: de transmisor a facilitador del aprendizaje</li>
+                </ul>
+                <p style="margin-top: 20px; font-style: italic; color: #764ba2;">
+                    "La introducción de las TIC no demuestra que el alumnado aprenda mejor" - Larry Cuban
+                </p>
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    La clave está en cómo las usamos, no solo en usarlas.
+                </p>
+                <hr style="margin: 25px 0; border: none; border-top: 2px solid #667eea;">
+                <p style="font-size: 0.9em; color: #888;">
+                    <strong>Módulo VI:</strong> Innovación en el Aula como Referente para el Desarrollo Curricular<br>
+                    <strong>Doctorado en Educación e Innovación</strong> | Universidad de Investigación e Innovación de México
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal1')">&times;</span>
+            <h2 style="color: #764ba2;">🔬 Innovación Educativa - Detalles</h2>
+            <p style="margin: 15px 0;">La innovación educativa es un proceso multifacético que implica:</p>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <strong style="color: #667eea;">OCDE (2019):</strong> La introducción de productos y servicios nuevos o mejorados que generan valor en el contexto educativo.
+                </li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <strong style="color: #667eea;">Trujillo et al. (2020):</strong> Cambios en el ambiente del centro educativo, en la gestión institucional y en las prácticas de enseñanza.
+                </li>
+                <li style="padding: 8px 0;">
+                    <strong style="color: #667eea;">Domínguez et al. (2011):</strong> Se fundamenta en la investigación rigurosa de los procesos de enseñanza-aprendizaje y su relación con la institución educativa.
+                </li>
+            </ul>
+            <div class="action-buttons" style="margin-top: 20px;">
+                <button class="btn" onclick="closeModal('modal1')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas animadas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 10 + 5) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Barra de progreso de lectura
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+
+            // Mostrar/ocultar botón volver arriba
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (scrollTop > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Botón volver arriba
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Sistema de pestañas
+        function openTab(tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            const tabButtons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Acordeones
+        function toggleAccordion(element) {
+            element.classList.toggle('active');
+        }
+
+        // Modales
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+            }
+        }
+
+        // Animación de observador de intersección para tarjetas
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Inicializar partículas
+        createParticles();
+
+        // Efecto parallax suave
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.pillar');
+            parallaxElements.forEach((el, index) => {
+                const speed = 0.5 + (index * 0.1);
+                el.style.transform = `translateY(${scrolled * speed * 0.05}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
